@@ -1,19 +1,131 @@
-# Reconocimiento de Emociones Faciales: Estudio Comparativo de Detectores y Explicabilidad (XAI) basada en Rasgos Anatómicos
+<div align="center">
 
-Proyecto Final de la asignatura **Visión por Computador (VC)** — Grado en Ingeniería Informática, Universidad de Granada (Curso 2026/2027).
+# 🎭 Facial Emotion XAI
+### *Reconocimiento de Emociones Faciales: Estudio Comparativo de Detectores y Explicabilidad (XAI) basada en Rasgos Anatómicos*
 
-## Equipo
-- Pablo Álvarez Fernández
-- Estrella Muñoz Ortega
-- José Pedregosa García
-- Ángela Rodríguez Machado
-- Laura Sanz Lobo
+<p>
+  <img src="https://img.shields.io/badge/Universidad-UGR%20%7C%20ETSIIT-C8102E?style=for-the-badge&logo=academia&logoColor=white" alt="UGR"/>
+  <img src="https://img.shields.io/badge/Asignatura-Visión%20por%20Computador-1F6FEB?style=for-the-badge" alt="VC"/>
+  <img src="https://img.shields.io/badge/Curso-2026%2F2027-2EA043?style=for-the-badge" alt="Curso"/>
+</p>
 
-## Estructura del Repositorio
-- `notebooks/`: Cuadernos de Colab/Jupyter con el desarrollo experimental (`01_eda_fer2013.ipynb`, ...).
-- `docs/`: Memoria científico-técnica en LaTeX (`memoria/`).
-- `results/`: Gráficas y tablas de métricas generadas para la memoria.
+<p>
+  <img src="https://img.shields.io/badge/Python-3.10+-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python"/>
+  <img src="https://img.shields.io/badge/Google%20Colab-Notebooks-F9AB00?style=flat-square&logo=googlecolab&logoColor=white" alt="Colab"/>
+  <img src="https://img.shields.io/badge/OpenCV-Computer%20Vision-5C3EE8?style=flat-square&logo=opencv&logoColor=white" alt="OpenCV"/>
+  <img src="https://img.shields.io/badge/Deep%20Learning-CNNs%20%26%20XAI-EE4C2C?style=flat-square&logo=pytorch&logoColor=white" alt="DL"/>
+  <img src="https://img.shields.io/badge/LaTeX-CVPR%20Template-008080?style=flat-square&logo=latex&logoColor=white" alt="LaTeX"/>
+</p>
 
-## Datasets
-- **FER-2013:** https://www.kaggle.com/datasets/msambare/fer2013
-- **RAF-DB:** https://www.kaggle.com/datasets/shuvoalok/raf-db-dataset
+<p>
+  <a href="#-descripción-del-proyecto">Descripción</a> •
+  <a href="#-pipeline-del-sistema">Pipeline</a> •
+  <a href="#-datasets">Datasets</a> •
+  <a href="#-estructura-del-repositorio">Estructura</a> •
+  <a href="#-hoja-de-ruta">Roadmap</a> •
+  <a href="#-equipo">Equipo</a>
+</p>
+
+</div>
+
+---
+
+## 🎯 Descripción del Proyecto
+
+Este proyecto desarrolla y compara distintas arquitecturas de **Deep Learning** para el **reconocimiento automático de emociones faciales** (7 emociones básicas), poniendo el foco en la **Explicabilidad (XAI)**.
+
+> [!IMPORTANT]
+> Más allá de maximizar la precisión, el núcleo del trabajo consiste en **abrir la «caja negra»** de las redes neuronales mediante mapas de calor interpretativos y validar empíricamente si los modelos justifican sus predicciones apoyándose en **rasgos anatómicos coherentes** (cejas en enfado, boca/ojos en felicidad o sorpresa, etc.).
+
+### ✨ Objetivos Principales
+- 🔍 **Auditoría y limpieza rigurosa de datos (EDA):** detección de duplicados exactos y perceptuales, fugas `train ↔ test`, etiquetas contradictorias, sesgos visuales y desbalanceo de clases.
+- 🧠 **Estudio comparativo de detectores:** entrenamiento y evaluación homogénea de múltiples arquitecturas CNN bajo un mismo protocolo (`F1-macro`, `Accuracy`, matriz de confusión).
+- 🔥 **Explicabilidad (XAI) anatómica:** generación de mapas de activación (*Grad-CAM* / *Grad-CAM++* / *Saliency*) y contraste con regiones faciales localizadas mediante *landmarks*.
+- 🎥 **Extensión interactiva *(opcional)*:** adaptación del modelo ganador para inferencia en vídeo en tiempo real con OpenCV.
+
+---
+
+## ⚙️ Pipeline del Sistema
+
+```mermaid
+flowchart LR
+    A["📂 Datasets<br/>(FER-2013 & RAF-DB)"] --> B["🔬 EDA & Limpieza<br/>MD5 · dHash · Outliers"]
+    B --> C["📍 Detección Facial<br/>& Landmarks"]
+    C --> D["🧠 Comparativa CNNs<br/>Train / Val / Test"]
+    D --> E["🔥 Mapas XAI<br/>Grad-CAM / Saliency"]
+    E --> F["✅ Validación Anatómica<br/>Cejas · Ojos · Boca"]
+```
+
+---
+
+## 📊 Datasets
+
+| Dataset | Resolución | Clases | Rol en el Proyecto | Enlace |
+| :--- | :---: | :---: | :--- | :---: |
+| **FER-2013** | `48×48` (Grises) | 7 emociones | Base principal para auditoría, prototipado y comparativa de modelos | [![Kaggle](https://img.shields.io/badge/Kaggle-FER--2013-20BEFF?style=flat-square&logo=kaggle&logoColor=white)](https://www.kaggle.com/datasets/msambare/fer2013) |
+| **RAF-DB** | Alta resolución (RGB) | 7 emociones | Validación en alta resolución y visualización fina de mapas XAI anatómicos | [![Kaggle](https://img.shields.io/badge/Kaggle-RAF--DB-20BEFF?style=flat-square&logo=kaggle&logoColor=white)](https://www.kaggle.com/datasets/shuvoalok/raf-db-dataset) |
+
+> [!TIP]
+> Los datasets no se almacenan en el repositorio. Se descargan directamente en Google Colab o en local mediante `kagglehub`.
+
+---
+
+## 📁 Estructura del Repositorio
+
+```text
+facial-emotion-xai/
+├── notebooks/           # 📓 Cuadernos de experimentación (EDA, preprocesado, modelos y XAI)
+├── docs/
+│   └── memoria/         # 📄 Memoria científico-técnica en LaTeX (plantilla oficial CVPR, 6-8 págs.)
+├── results/
+│   ├── figures/         # 📈 Gráficas y mapas de calor exportados para la memoria
+│   └── metrics/         # 📋 Tablas comparativas y métricas de evaluación
+├── .gitignore
+└── README.md
+```
+
+<details>
+<summary>🚀 <b>Cómo reproducir los notebooks en Google Colab</b></summary>
+
+1. Abre el notebook deseado dentro de `notebooks/` en **Google Colab**.
+2. Para el bloque de **EDA**, utiliza entorno **CPU** (no requiere GPU).
+3. Para el **entrenamiento de modelos y XAI**, activa el acelerador de hardware **GPU** (*Entorno de ejecución → Cambiar tipo de entorno de ejecución → T4 GPU*).
+4. El dataset se descarga automáticamente mediante `kagglehub`:
+   ```python
+   import kagglehub
+   path = kagglehub.dataset_download("msambare/fer2013")
+   ```
+
+</details>
+
+---
+
+## 🗺️ Hoja de Ruta
+
+| Fase | Descripción | Estado |
+| :---: | :--- | :---: |
+| **01** | Estructura del repositorio, plantilla LaTeX y auditoría exploratoria (EDA) | ![En progreso](https://img.shields.io/badge/En%20progreso-F59E0B?style=flat-square) |
+| **02** | Preprocesado, *splits* limpios (`train/val/test`) y detección de *landmarks* | ![Pendiente](https://img.shields.io/badge/Pendiente-6B7280?style=flat-square) |
+| **03** | Entrenamiento y estudio comparativo de arquitecturas CNN | ![Pendiente](https://img.shields.io/badge/Pendiente-6B7280?style=flat-square) |
+| **04** | Explicabilidad (XAI) y validación cuantitativa basada en rasgos anatómicos | ![Pendiente](https://img.shields.io/badge/Pendiente-6B7280?style=flat-square) |
+| **05** | Memoria LaTeX (6–8 páginas) y defensa oral (21–22 de enero de 2027) | ![Pendiente](https://img.shields.io/badge/Pendiente-6B7280?style=flat-square) |
+
+---
+
+## 👥 Equipo
+
+Proyecto desarrollado por estudiantes del **Grado en Ingeniería Informática** de la **Universidad de Granada (ETSIIT)**:
+
+| Integrante | Universidad |
+| :--- | :--- |
+| **Pablo Álvarez Fernández** | Universidad de Granada |
+| **Estrella Muñoz Ortega** | Universidad de Granada |
+| **José Pedregosa García** | Universidad de Granada |
+| **Ángela Rodríguez Machado** | Universidad de Granada |
+| **Laura Sanz Lobo** | Universidad de Granada |
+
+---
+
+<div align="center">
+  <sub>Proyecto Final de <b>Visión por Computador</b> — Universidad de Granada (2026/2027)</sub>
+</div>
