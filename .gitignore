@@ -1,0 +1,33 @@
+# Python / Jupyter / Colab
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.venv/
+venv/
+
+# Datasets y pesos pesados
+data/raw/
+*.csv
+!results/**/*.csv
+*.pth
+*.pt
+*.h5
+*.keras
+*.ckpt
+*.onnx
+
+# LaTeX build
+*.aux
+*.bbl
+*.blg
+*.log
+*.out
+*.brf
+*.toc
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+
+# Sistema
+.DS_Store
+Thumbs.db
