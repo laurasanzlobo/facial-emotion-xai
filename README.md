@@ -74,7 +74,7 @@ flowchart LR
 
 ```text
 facial-emotion-xai/
-├── notebooks/           # 📓 Cuadernos de experimentación (EDA, preprocesado, modelos y XAI)
+├── notebooks/           # 📓 Cuadernos de experimentación (01a_eda_fer2013.ipynb, 01b_eda_rafdb.ipynb, ...)
 ├── docs/
 │   └── memoria/         # 📄 Memoria científico-técnica en LaTeX (plantilla oficial CVPR, 6-8 págs.)
 ├── results/
