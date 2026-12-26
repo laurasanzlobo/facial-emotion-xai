@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Facial Emotion XAI — Monitor en directo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <canvas id="bgCanvas" aria-hidden="true"></canvas>
+  <div class="ambient-glow" id="ambientGlow" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-name">Facial Emotion XAI</span>
+    </div>
+
+    <nav class="mode-switch" role="tablist" aria-label="Fuente de entrada">
+      <button class="mode-btn active" id="btnModeWebcam" role="tab" aria-selected="true">Cámara en directo</button>
+      <button class="mode-btn" id="btnModeImage" role="tab" aria-selected="false">Analizar imagen</button>
+    </nav>
+
+    <div class="telemetry">
+      <div class="model-switch" id="modelSwitch" role="group" aria-label="Seleccionar arquitectura">
+        <button class="model-btn active" data-model="modelo_1">Modelo 1</button>
+        <button class="model-btn" data-model="modelo_2">Modelo 2</button>
+        <button class="model-btn" data-model="modelo_3">Modelo 3</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- VISTA INICIAL CENTRADA SOLO PARA SUBIR IMAGEN (hasta que el usuario suba una foto) -->
+  <section class="upload-stage" id="uploadStage" hidden>
+    <label class="upload-dropzone" id="uploadDropzone" for="fileInput">
+      <span class="upload-icon" aria-hidden="true">
+        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 16V4" />
+          <path d="M7 9l5-5 5 5" />
+          <path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" />
+        </svg>
+      </span>
+      <span class="upload-title">Sube una fotografía</span>
+      <span class="upload-desc">Arrastra una imagen aquí o haz clic para seleccionarla (JPG, PNG)</span>
+    </label>
+    <input type="file" id="fileInput" accept="image/png,image/jpeg,image/webp" hidden />
+  </section>
+
+  <!-- REJILLA PRINCIPAL (CÁMARA EN DIRECTO O IMAGEN YA SUBIDA) -->
+  <main class="studio-grid" id="studioGrid">
+    <section class="stage-column">
+      <div class="viewfinder-shell" id="viewfinderShell">
+        <span class="reticle tl" aria-hidden="true"></span>
+        <span class="reticle tr" aria-hidden="true"></span>
+        <span class="reticle bl" aria-hidden="true"></span>
+        <span class="reticle br" aria-hidden="true"></span>
+
+        <div class="viewport" id="viewport">
+          <video id="webcamVideo" autoplay playsinline muted></video>
+          <img id="uploadedPreview" alt="Fotografía cargada" hidden />
+          <canvas id="overlayCanvas"></canvas>
+
+          <div class="viewport-empty" id="viewportEmpty">
+            <p class="empty-title" id="emptyTitle">Vista en directo</p>
+            <p class="empty-desc" id="emptyDesc">Pulsa Iniciar cámara para empezar.</p>
+          </div>
+        </div>
+
+        <div class="transport-bar">
+          <div class="transport-actions" id="webcamControls">
+            <button class="btn-primary" id="btnStartCam">Iniciar cámara</button>
+            <button class="btn-secondary" id="btnPauseCam" disabled>Pausar</button>
+            <button class="btn-secondary" id="btnStopCam" disabled>Detener</button>
+          </div>
+
+          <div class="transport-actions" id="imageControls" hidden>
+            <label class="btn-primary file-label" for="fileInput">Subir otra imagen</label>
+            <span class="file-hint" id="fileNameHint"></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- EVOLUCIÓN TEMPORAL (SOLO EN MODO CÁMARA) -->
+      <div class="panel timeline-panel" id="timelinePanel">
+        <div class="panel-head">
+          <h2>Evolución temporal</h2>
+          <span class="panel-caption">Últimos 30 segundos · emoción dominante y confianza</span>
+        </div>
+        <div class="timeline-wrap">
+          <canvas id="timelineCanvas"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <aside class="inspector-column" id="inspectorColumn">
+      <div class="panel readout-panel" id="readoutPanel">
+        <span class="readout-label" id="readoutLabel" hidden>Estado detectado:</span>
+        <div class="readout-top">
+          <h1 class="emotion-title" id="emotionTitle">Sin detección</h1>
+          <span class="emotion-conf mono-stat" id="emotionConf"></span>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <h2>Distribución de emociones</h2>
+        </div>
+        <div class="prob-list" id="probList"></div>
+      </div>
+
+      <div class="panel xai-panel">
+        <div class="panel-head">
+          <h2>Explicabilidad anatómica (XAI)</h2>
+          <span class="panel-caption">Mapa de calor y atención por región</span>
+        </div>
+        <div class="xai-grid">
+          <div class="xai-frame">
+            <img id="xaiImg" alt="Mapa de calor XAI sobre el rostro" hidden />
+            <div class="xai-placeholder" id="xaiPlaceholder">Mapa XAI en espera</div>
+          </div>
+          <div class="anat-list" id="anatList"></div>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
