@@ -75,6 +75,8 @@ flowchart LR
 
 ```text
 facial-emotion-xai/
+├── data/
+│   └── splits/          # 📊 Particiones ligeras portables (fer2013_splits.csv, rafdb_splits.csv, config)
 ├── notebooks/           # 📓 Cuadernos de experimentación
 ├── demo/                # 🖥️ Interfaz web en tiempo real (FastAPI + HTML/CSS/JS)
 │   ├── server.py        #    Servidor local y API (/api/analyze, selector de modelos)
@@ -127,13 +129,17 @@ Abre **`http://127.0.0.1:8000`** en tu navegador. Incluye modo **Cámara en dire
 | Fase | Descripción | Estado |
 | :---: | :--- | :---: |
 | **01** | Estructura del repositorio, plantilla LaTeX y EDAs (`FER-2013` y `RAF-DB`) | ![Completado](https://img.shields.io/badge/Completado-2EA043?style=flat-square) |
-| **02** | Preprocesado, *splits* limpios (`train/val/test`) y detección de *landmarks* | ![En progreso](https://img.shields.io/badge/En%20progreso-F59E0B?style=flat-square) |
+| **02** | Preprocesado, *splits* limpios (`train/val/test`), normalización y pipelines PyTorch | ![En progreso](https://img.shields.io/badge/En%20progreso-F59E0B?style=flat-square) |
 | **03** | **Entrenamiento y estudio comparativo de arquitecturas CNN** | ![Pendiente](https://img.shields.io/badge/Pendiente-6B7280?style=flat-square) |
 |  | &nbsp;&nbsp;&nbsp;&nbsp;↳ Modelo 1: CNN propia desde cero | ![Pendiente](https://img.shields.io/badge/Pendiente-6B7280?style=flat-square) |
 |  | &nbsp;&nbsp;&nbsp;&nbsp;↳ Modelo 2: *Transfer learning* (ResNet / VGG) | ![Pendiente](https://img.shields.io/badge/Pendiente-6B7280?style=flat-square) |
 |  | &nbsp;&nbsp;&nbsp;&nbsp;↳ Modelo 3: Arquitectura ligera (EfficientNet / MobileNet) | ![Pendiente](https://img.shields.io/badge/Pendiente-6B7280?style=flat-square) |
 |  | &nbsp;&nbsp;&nbsp;&nbsp;↳ Comparativa final y evaluación *cross-dataset* en `RAF-DB` | ![Pendiente](https://img.shields.io/badge/Pendiente-6B7280?style=flat-square) |
-| **04** | Explicabilidad (XAI) y validación cuantitativa basada en rasgos anatómicos | ![Pendiente](https://img.shields.io/badge/Pendiente-6B7280?style=flat-square) |
+| **04** | **Explicabilidad (XAI) y validación basada en rasgos anatómicos** | ![Pendiente](https://img.shields.io/badge/Pendiente-6B7280?style=flat-square) |
+|  | &nbsp;&nbsp;&nbsp;&nbsp;↳ Validación de *landmarks* faciales (MediaPipe `FaceLandmarker`) y máscaras anatómicas | ![En progreso](https://img.shields.io/badge/En%20progreso-F59E0B?style=flat-square) |
+|  | &nbsp;&nbsp;&nbsp;&nbsp;↳ Mapas de calor visuales (Grad-CAM / Grad-CAM++) en aciertos y errores (`FER-2013` y `RAF-DB`) | ![Pendiente](https://img.shields.io/badge/Pendiente-6B7280?style=flat-square) |
+|  | &nbsp;&nbsp;&nbsp;&nbsp;↳ Medición del foco del modelo por zona facial (% de activación en cejas, ojos, nariz y boca frente al fondo) | ![Pendiente](https://img.shields.io/badge/Pendiente-6B7280?style=flat-square) |
+|  | &nbsp;&nbsp;&nbsp;&nbsp;↳ Comparativa de interpretabilidad entre arquitecturas y selección de figuras para la memoria | ![Pendiente](https://img.shields.io/badge/Pendiente-6B7280?style=flat-square) |
 | **—** | Interfaz web en tiempo real (`demo/`) *(falta conectar los modelos finales)* | ![Completado](https://img.shields.io/badge/Completado-2EA043?style=flat-square) |
 | **—** | Memoria LaTeX (6–8 páginas) y defensa oral (21–22 de enero de 2027) | ![Pendiente](https://img.shields.io/badge/Pendiente-6B7280?style=flat-square) |
 

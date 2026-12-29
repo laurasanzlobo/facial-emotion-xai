@@ -1,0 +1,64 @@
+{
+  "seed": 42,
+  "emotions": [
+    "angry",
+    "disgust",
+    "fear",
+    "happy",
+    "neutral",
+    "sad",
+    "surprise"
+  ],
+  "label_to_id": {
+    "angry": 0,
+    "disgust": 1,
+    "fear": 2,
+    "happy": 3,
+    "neutral": 4,
+    "sad": 5,
+    "surprise": 6
+  },
+  "split_counts": {
+    "train": 21913,
+    "val": 5474,
+    "test": 6514
+  },
+  "rafdb_counts": {
+    "train": 12268,
+    "test": 3064
+  },
+  "normalization": {
+    "gray_train_mean": 0.506032,
+    "gray_train_std": 0.254611,
+    "imagenet_mean": [
+      0.485,
+      0.456,
+      0.406
+    ],
+    "imagenet_std": [
+      0.229,
+      0.224,
+      0.225
+    ]
+  },
+  "class_weights": {
+    "balanced": {
+      "angry": 1.0144,
+      "disgust": 10.2637,
+      "fear": 1.0014,
+      "happy": 0.5597,
+      "neutral": 0.8012,
+      "sad": 0.8312,
+      "surprise": 1.4697
+    },
+    "sqrt": {
+      "angry": 0.7852,
+      "disgust": 2.4976,
+      "fear": 0.7802,
+      "happy": 0.5833,
+      "neutral": 0.6978,
+      "sad": 0.7108,
+      "surprise": 0.9451
+    }
+  }
+}

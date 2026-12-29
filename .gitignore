@@ -9,6 +9,7 @@ venv/
 data/raw/
 *.csv
 !results/**/*.csv
+!data/splits/*.csv
 *.pth
 *.pt
 *.h5
