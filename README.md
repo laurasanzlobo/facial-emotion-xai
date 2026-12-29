@@ -136,7 +136,7 @@ Abre **`http://127.0.0.1:8000`** en tu navegador. Incluye modo **Cámara en dire
 |  | &nbsp;&nbsp;&nbsp;&nbsp;↳ Modelo 3: Arquitectura ligera (EfficientNet / MobileNet) | ![Pendiente](https://img.shields.io/badge/Pendiente-6B7280?style=flat-square) |
 |  | &nbsp;&nbsp;&nbsp;&nbsp;↳ Comparativa final y evaluación *cross-dataset* en `RAF-DB` | ![Pendiente](https://img.shields.io/badge/Pendiente-6B7280?style=flat-square) |
 | **04** | **Explicabilidad (XAI) y validación basada en rasgos anatómicos** | ![Pendiente](https://img.shields.io/badge/Pendiente-6B7280?style=flat-square) |
-|  | &nbsp;&nbsp;&nbsp;&nbsp;↳ Validación de *landmarks* faciales (MediaPipe `FaceLandmarker`) y máscaras anatómicas | ![En progreso](https://img.shields.io/badge/En%20progreso-F59E0B?style=flat-square) |
+|  | &nbsp;&nbsp;&nbsp;&nbsp;↳ Validación de *landmarks* faciales (MediaPipe `FaceLandmarker`) y máscaras anatómicas | ![Completado](https://img.shields.io/badge/Completado-2EA043?style=flat-square) |
 |  | &nbsp;&nbsp;&nbsp;&nbsp;↳ Mapas de calor visuales (Grad-CAM / Grad-CAM++) en aciertos y errores (`FER-2013` y `RAF-DB`) | ![Pendiente](https://img.shields.io/badge/Pendiente-6B7280?style=flat-square) |
 |  | &nbsp;&nbsp;&nbsp;&nbsp;↳ Medición del foco del modelo por zona facial (% de activación en cejas, ojos, nariz y boca frente al fondo) | ![Pendiente](https://img.shields.io/badge/Pendiente-6B7280?style=flat-square) |
 |  | &nbsp;&nbsp;&nbsp;&nbsp;↳ Comparativa de interpretabilidad entre arquitecturas y selección de figuras para la memoria | ![Pendiente](https://img.shields.io/badge/Pendiente-6B7280?style=flat-square) |
