@@ -129,7 +129,7 @@ Abre **`http://127.0.0.1:8000`** en tu navegador. Incluye modo **Cámara en dire
 | Fase | Descripción | Estado |
 | :---: | :--- | :---: |
 | **01** | Estructura del repositorio, plantilla LaTeX y EDAs (`FER-2013` y `RAF-DB`) | ![Completado](https://img.shields.io/badge/Completado-2EA043?style=flat-square) |
-| **02** | Preprocesado, *splits* limpios (`train/val/test`), normalización y pipelines PyTorch | ![En progreso](https://img.shields.io/badge/En%20progreso-F59E0B?style=flat-square) |
+| **02** | Preprocesado, *splits* limpios (`train/val/test`), normalización y pipelines `fastai` | ![Completado](https://img.shields.io/badge/Completado-2EA043?style=flat-square) |
 | **03** | **Entrenamiento y estudio comparativo de arquitecturas CNN** | ![Pendiente](https://img.shields.io/badge/Pendiente-6B7280?style=flat-square) |
 |  | &nbsp;&nbsp;&nbsp;&nbsp;↳ Modelo 1: CNN propia desde cero | ![Pendiente](https://img.shields.io/badge/Pendiente-6B7280?style=flat-square) |
 |  | &nbsp;&nbsp;&nbsp;&nbsp;↳ Modelo 2: *Transfer learning* (ResNet / VGG) | ![Pendiente](https://img.shields.io/badge/Pendiente-6B7280?style=flat-square) |
